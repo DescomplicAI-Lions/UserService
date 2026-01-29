@@ -1,28 +1,7 @@
-FROM node:20-alpine AS builder
-
+FROM node:20-alpine
 WORKDIR /app
-
 COPY package*.json ./
-
-RUN npm install
-
+RUN npm install --legacy-peer-deps
 COPY . .
-RUN npm run build
-
-# --- Runtime ---
-FROM node:20-alpine AS runner
-
-WORKDIR /app
-
-ENV NODE_ENV=production
-
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/package*.json ./
-
-RUN npm install --omit=dev
-
-USER node
-
 EXPOSE 2000
-
-CMD [ "node", "dist/index.js" ]
+CMD ["npx", "tsx", "src/local-server.ts"]
