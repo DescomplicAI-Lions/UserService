@@ -16,9 +16,10 @@ class Database {
                 database: config.db_database,
                 user: config.db_user,
                 password: config.db_password,
-                ssl: {
-                    rejectUnauthorized: false
-                },
+                ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false, 
+                // {
+                //     rejectUnauthorized: false
+                // },
                 
                 max: 2, 
                 idleTimeoutMillis: 5000, 

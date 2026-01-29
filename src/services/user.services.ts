@@ -67,7 +67,7 @@ export class UserService {
       const newUser = await UserModel.create(userToCreate);
 
       // 4. Envia E-mail de Confirmação (Lógica de negócio
-      await emailConfirmationService.initiateEmailConfirmation(newUser.email);
+      // await emailConfirmationService.initiateEmailConfirmation(newUser.email);
 
       return newUser;
    }
